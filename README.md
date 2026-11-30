@@ -13,14 +13,17 @@ classDiagram
         -nome: str
         -cpf: str
         -email: str
+        -dataNascimento: Date
         +perfil() str*
     }
     class Aluno {
-        -ra: str
+        -matricula: str
         +historico() list
     }
     class Professor {
+        -titulacao: str
         -departamento: str
+        -turmas: list[Turma]
     }
     class Administrador
     class Organizador
@@ -32,12 +35,20 @@ classDiagram
 
     class Curso {
         -nome: str
+        -grau: str
+        -modalidade: str
+        -turno: str
+        -cargaHoraria: int
+        -disciplina: list[Disciplina]
         -limiteCreditos: int
+        -coordenador: Professor
     }
     class Disciplina {
         -codigo: str
+        -nome: str
         -cargaHoraria: int
         -creditos: int
+        -obrigatoria: bool
     }
     class PeriodoLetivo {
         -ano: int
@@ -46,7 +57,15 @@ classDiagram
         -dataFim: date
     }
     class Turma {
-        -vagas: int
+        -codigo: str
+        -capacidade: int
+        -vagasTotal: int
+        -semestre: str
+        -disciplina: Disciplina
+        -professor: Professor
+        -sala: Sala
+        -horarios: list[]
+        -listaAlunos: list[Aluno]
         +temVaga() bool
     }
     class HorarioAula {
@@ -57,6 +76,9 @@ classDiagram
     }
     class Sala {
         -codigo: str
+        -bloco: str
+        -andar: str
+        -tipo: str
     }
     class Matricula {
         -estado: EstadoMatricula
@@ -85,9 +107,13 @@ classDiagram
     }
     class RegistroAula {
         -data: date
+        -turma: Turma
+        -conteudo: str
+        -presencas: list[Presenca]
     }
-    class Frequencia {
-        -presente: bool
+    class Presenca {
+        -matricula: str
+        -presenca: bool
     }
     class Notificacao {
         -mensagem: str
@@ -110,8 +136,8 @@ classDiagram
     Matricula --> EstadoMatricula
     Matricula "1" *-- "*" Nota
     Nota "*" --> "1" Avaliacao
-    RegistroAula "1" *-- "*" Frequencia
-    Frequencia "*" --> "1" Matricula
+    RegistroAula "1" *-- "*" Presenca
+    Presenca "*" --> "1" Matricula
     Pessoa "1" <-- "*" Notificacao : destinatário
 ```
 
@@ -134,7 +160,10 @@ classDiagram
     }
     class Atividade {
         -descricao: str
-        -prazo: datetime
+        -dataInicio: Date
+        -dataFIm: Date
+        -tipo: str
+        -local: str
     }
     class AtividadeOnline {
         -codigoLink: str
@@ -156,7 +185,8 @@ classDiagram
     class Certificado {
         <<abstract>>
         -dataEmissao: date
-        -horas: int
+        -cargaHoraria: int
+        -tipoParticipante: str
     }
     class CertificadoEvento
     class CertificadoAtividade
