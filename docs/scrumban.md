@@ -10,7 +10,7 @@ Ferramenta: **GitHub Projects**. Cada issue vira um cartão.
 | :--- | :--- | :--- |
 | **Backlog** | Todas as ideias e tarefas, ordenadas por prioridade (MoSCoW) | Issue criada |
 | **Pronto para fazer** (To Do) | Tarefa que cumpre a [Definition of Ready](issues.md#definition-of-ready) e foi escolhida na Planning | Definida na Planning |
-| **Em andamento** | Alguém está trabalhando: branch criada, ciclo de [TDD](tdd.md) rodando | A pessoa puxa o cartão |
+| **Em andamento** | Alguém está trabalhando: branch criada | A pessoa puxa o cartão |
 | **Em revisão** | PR aberto, CI rodando e aguardando review | PR aberto |
 | **Concluído** | PR mergeado e [Definition of Done](definition-of-done.md) atendida | Merge na `main` |
 

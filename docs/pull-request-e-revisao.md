@@ -20,7 +20,7 @@ git rebase origin/main     # ou: git merge origin/main
 * Direcione para a `main`.
 * **Título** no padrão de commit (ex: `feat: adiciona classe ContaBancaria`).
 * **Vincule a issue** com `Closes #12`.
-* Preencha o template (`.github/pull_request_template.md`), inclusive o campo **TDD**.
+* Preencha o template (`.github/pull_request_template.md`).
 * Prefira PRs **pequenos**.
 
 ## Modelo de descrição do PR
@@ -40,11 +40,6 @@ Closes #
 - Item 1
 - Item 2
 
-## TDD
-- [ ] Os testes foram escritos antes do código
-- [ ] Os testes foram escritos depois (justifique abaixo)
-
-Justificativa (se os testes vieram depois):
 
 ## Como testar
 Passos para o revisor validar a alteração.

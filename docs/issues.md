@@ -14,7 +14,7 @@ As issues são mais **técnicas** (sem user stories) e seguem um template por ti
 | `refactor` | Melhoria interna sem mudar o comportamento | `refactor/` |
 | `test` | Criação ou ajuste de testes | `test/` |
 
-Todos pedem a mesma base: **o que será feito** e **critérios de aceite**. Os critérios de aceite são a base dos testes do [TDD](tdd.md).
+Todos pedem a mesma base: **o que será feito** e **critérios de aceite**.
 
 ## Regras
 
