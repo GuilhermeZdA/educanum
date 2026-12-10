@@ -10,6 +10,10 @@ jobs:
   qualidade:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: educanum
+
     steps:
       - name: Baixar o código
         uses: actions/checkout@v4
@@ -18,6 +22,7 @@ jobs:
         uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
+          cache-dependency-glob: educanum/uv.lock
 
       - name: Instalar Python e dependências
         run: uv sync --locked
@@ -29,4 +34,4 @@ jobs:
         run: uv run ruff format --check .
 
       - name: Rodar testes
-        run: uv run pytest --cov=trabalho_poo --cov-report=term-missing
+        run: uv run pytest --cov=educanum --cov-report=term-missing
