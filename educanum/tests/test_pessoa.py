@@ -3,6 +3,7 @@ import pytest
 from educanum.domain.entities.pessoa import Pessoa
 
 
+
 # Verificando se tudo esta funcionando
 def test_cria_pessoa_com_dados_validos():
     pessoa = Pessoa("Ana", 20)
