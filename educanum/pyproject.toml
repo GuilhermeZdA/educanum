@@ -2,12 +2,13 @@
 name = "educanum"
 version = "0.1.0"
 description = "Add your description here"
-readme = "README.md"
 authors = [
     { name = "EzequielFerreira35", email = "ezequiel.sousa1789@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "sqlalchemy>=2.1.10",
+]
 
 [project.scripts]
 educanum = "educanum:main"

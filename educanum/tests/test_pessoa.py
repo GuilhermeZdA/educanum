@@ -1,6 +1,6 @@
 import pytest
 
-from educanum.models.pessoa import Pessoa
+from educanum.domain.entities.pessoa import Pessoa
 
 
 # Verificando se tudo esta funcionando
