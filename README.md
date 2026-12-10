@@ -17,7 +17,6 @@ classDiagram
         +perfil() str*
     }
     class Aluno {
-        -matricula: str
         +historico() list
     }
     class Professor {
