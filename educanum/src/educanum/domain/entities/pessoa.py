@@ -82,5 +82,5 @@ class Pessoa(ABC):
         return cpf[9:] == d1 + d2
 
     @abstractmethod
-    def perfil(self) -> str:
+    def perfil(self) -> dict:
         pass

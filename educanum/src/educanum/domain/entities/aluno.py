@@ -13,5 +13,9 @@ class Aluno(Pessoa):
         )
         self.ra = ra
 
-    def perfil(self):
-        return super().perfil()
+    def perfil(self) -> str:
+        return {
+            "tipo": "Aluno",
+            "nome": self.nome,
+            "ra": self.ra,
+        }
