@@ -1,34 +1,86 @@
-# Verificando se os estes estão funcionando
-class Pessoa:
-    def __init__(self, nome: str, idade: int) -> None:
+import re
+from abc import ABC, abstractmethod
+from datetime import date
+
+
+class Pessoa(ABC):
+    _PADRAO_EMAIL = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
+
+    def __init__(
+        self,
+        nome: str,
+        email: str,
+        cpf: str,
+        senha_hash: str,
+        data_nascimento: date,
+        id: int | None = None,
+    ):
+        self._id = id
         self.nome = nome
-        self.idade = idade
+        self.email = email
+        self._cpf = self._limpar_e_validar_cpf(cpf)
+        self.senha_hash = senha_hash
+        self.data_nascimento = data_nascimento
 
     @property
-    def nome(self) -> str:
-        return self._nome
+    def id(self) -> int:
+        return self._id
 
-    @nome.setter
-    def nome(self, valor: str) -> None:
-        if not valor.strip():
-            raise ValueError("Nome não pode ser vazio")
-        self._nome = valor.strip()
+    @property
+    def email(self):
+        return self._email
+
+    @email.setter
+    def email(self, valor):
+        if not isinstance(valor, str):
+            raise ValueError("Email deve ser uma string!")
+
+        valor = valor.strip().lower()
+
+        if len(valor) > 254 or not self._PADRAO_EMAIL.match(valor):
+            raise ValueError("Email fora dos padrões!")
+
+        self._email = valor
+
+    @property
+    def cpf(self) -> str:
+        return self._cpf
 
     @property
     def idade(self) -> int:
-        return self._idade
+        hoje = date.today()
+        return (
+            hoje.year
+            - self.data_nascimento.year
+            - (
+                (hoje.month, hoje.day)
+                < (self.data_nascimento.month, self.data_nascimento.day)
+            )
+        )
 
-    @idade.setter
-    def idade(self, valor: int) -> None:
-        if valor < 0:
-            raise ValueError("Idade não pode ser negativa")
-        self._idade = valor
+    def _limpar_e_validar_cpf(self, cpf: str) -> str:
+        cpf_limpo = "".join(filter(str.isdigit, cpf))
 
-    def fazer_aniversario(self) -> None:
-        self._idade += 1
+        if not self._validar_cpf(cpf_limpo):
+            raise ValueError("CPF inválido.")
 
-    def eh_maior_de_idade(self) -> bool:
-        return self._idade >= 18
+        return cpf_limpo
 
-    def __str__(self) -> str:
-        return f"{self._nome}, {self._idade} anos"
+    @staticmethod
+    def _validar_cpf(cpf: str) -> bool:
+        if not cpf or len(cpf) != 11 or cpf == cpf[0] * 11:
+            return False
+
+        def calcular_digito(parcial: str) -> str:
+            pesos = range(len(parcial) + 1, 1, -1)
+            resto = sum(int(d) * p for d, p in zip(parcial, pesos, strict=True)) % 11
+            return str(0 if resto < 2 else 11 - resto)
+
+        d1 = calcular_digito(cpf[:9])
+        d2 = calcular_digito(cpf[:9] + d1)
+
+        return cpf[9:] == d1 + d2
+
+    @abstractmethod
+    def perfil(self) -> str:
+        pass
