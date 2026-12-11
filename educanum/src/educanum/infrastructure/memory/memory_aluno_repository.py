@@ -10,7 +10,7 @@ class MemoryAlunoRepository(AlunoRepository):
         self._alunos[aluno.ra] = aluno
 
     def buscar_por_ra(self, ra: str) -> Aluno | None:
-        return self._alunos.get(ra) 
-        
+        return self._alunos.get(ra)
+
     def listar(self):
         return list(self._alunos.values())

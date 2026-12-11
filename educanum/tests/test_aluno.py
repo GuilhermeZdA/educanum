@@ -30,18 +30,18 @@ def test_cria_aluno_com_dados_validos(dados_validos_aluno):
 
 
 @pytest.mark.parametrize(
-        "email",
-        [
-            "emailinvalido",
-            "email@",
-            "@gmail.com",
-            "email@gmail",
-            "",
-            " ",
-            "email.com",
-            None,
-            "a" * 250 + "@gmail.com"
-        ]
+    "email",
+    [
+        "emailinvalido",
+        "email@",
+        "@gmail.com",
+        "email@gmail",
+        "",
+        " ",
+        "email.com",
+        None,
+        "a" * 250 + "@gmail.com",
+    ],
 )
 def test_cria_aluno_com_email_invalido(dados_validos_aluno, email):
     dados = dados_validos_aluno.copy()
@@ -56,7 +56,7 @@ def test_cria_aluno_com_email_invalido(dados_validos_aluno, email):
     [
         ("  ANA@GMAIL.COM  ", "ana@gmail.com"),
         ("Usuario@Outlook.com", "usuario@outlook.com"),
-    ]
+    ],
 )
 def test_normaliza_email(dados_validos_aluno, email, esperado):
     dados = dados_validos_aluno.copy()
@@ -69,15 +69,15 @@ def test_normaliza_email(dados_validos_aluno, email, esperado):
 
 @pytest.mark.parametrize(
     "cpf",
-        [
-            "123",
-            "123456789",
-            "abcdefghijk",
-            "",
-            "11111111111",
-            "00000000000",
-            "12345678900",
-    ]
+    [
+        "123",
+        "123456789",
+        "abcdefghijk",
+        "",
+        "11111111111",
+        "00000000000",
+        "12345678900",
+    ],
 )
 def test_cria_aluno_com_cpf_invalido(dados_validos_aluno, cpf):
     dados = dados_validos_aluno.copy()
@@ -91,7 +91,7 @@ def test_cria_aluno_com_cpf_invalido(dados_validos_aluno, cpf):
     "cpf, esperado",
     [
         ("529.982.247-25", "52998224725"),
-    ]
+    ],
 )
 def test_mormaliza_cpf(dados_validos_aluno, cpf, esperado):
     dados = dados_validos_aluno.copy()
@@ -107,7 +107,7 @@ def test_mormaliza_cpf(dados_validos_aluno, cpf, esperado):
     [
         (date(2000, 5, 15), 26),
         (date(2005, 12, 20), 20),
-    ]
+    ],
 )
 def test_verifica_idade_(dados_validos_aluno, data_nascimento, idade_esperada):
     dados = dados_validos_aluno.copy()
