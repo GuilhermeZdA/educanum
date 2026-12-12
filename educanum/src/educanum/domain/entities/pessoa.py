@@ -27,6 +27,22 @@ class Pessoa(ABC):
         return self._id
 
     @property
+    def nome(self) -> str:
+        return self._nome
+
+    @nome.setter
+    def nome(self, novo_nome: str):
+        if isinstance(novo_nome, str):
+            novo_nome = novo_nome.strip() 
+            espaco = "  " 
+            if not espaco in novo_nome and len(novo_nome) > 0:
+                self._nome = novo_nome
+            else:
+                raise ValueError("Erro! Há muitos espaços vazios entre seu nome")
+        else:
+            raise TypeError("Erro! O tipo requisitado é str")
+
+    @property
     def email(self):
         return self._email
 
