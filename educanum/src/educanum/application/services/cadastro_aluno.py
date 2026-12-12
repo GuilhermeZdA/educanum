@@ -1,5 +1,5 @@
 import re
-from datetime import date
+from datetime import date, datetime
 
 from educanum.application.services.hash import HashServices
 from educanum.domain.entities.aluno import Aluno
@@ -18,6 +18,24 @@ class CadastroAlunoService:
         data_nascimento: date,
         senha: str,
     ) -> Aluno:
+
+        if isinstance(data_nascimento, datetime) or not isinstance(data_nascimento, date):
+            raise TypeError("data_nascimento deve ser uma instância de datetime.date.")
+
+        hoje = date.today()
+        if data_nascimento >= hoje:
+            raise ValueError("A data de nascimento não pode estar no futuro.")
+
+        hoje = date.today()
+        idade = (
+            hoje.year
+            - data_nascimento.year
+            - ((hoje.month, hoje.day) < (data_nascimento.month, data_nascimento.day))
+        )
+
+        if idade < 0 or idade > 120:
+            raise ValueError("Data de nascimento fora de uma faixa de idade válida.")
+        
         if not isinstance(senha, str) or not senha.strip():
             raise ValueError("Senha deve ser uma string não vazia!")
 
@@ -43,6 +61,12 @@ class CadastroAlunoService:
 
         if self.repository.buscar_por_ra(aluno.ra):
             raise ValueError("RA já cadastrado")
+
+        if self.repository.buscar_por_cpf(aluno.cpf):
+            raise ValueError("CPF já cadastrado")
+
+        if self.repository.buscar_por_email(aluno.email):
+            raise ValueError("Email já cadastrado")
 
         self.repository.salvar(aluno)
 
