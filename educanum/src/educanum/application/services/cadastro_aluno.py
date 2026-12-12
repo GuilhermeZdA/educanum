@@ -19,7 +19,9 @@ class CadastroAlunoService:
         senha: str,
     ) -> Aluno:
 
-        if isinstance(data_nascimento, datetime) or not isinstance(data_nascimento, date):
+        if isinstance(data_nascimento, datetime) or not isinstance(
+            data_nascimento, date
+        ):
             raise TypeError("data_nascimento deve ser uma instância de datetime.date.")
 
         hoje = date.today()
@@ -35,7 +37,7 @@ class CadastroAlunoService:
 
         if idade < 0 or idade > 120:
             raise ValueError("Data de nascimento fora de uma faixa de idade válida.")
-        
+
         if not isinstance(senha, str) or not senha.strip():
             raise ValueError("Senha deve ser uma string não vazia!")
 

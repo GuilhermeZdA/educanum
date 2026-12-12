@@ -33,9 +33,9 @@ class Pessoa(ABC):
     @nome.setter
     def nome(self, novo_nome: str):
         if isinstance(novo_nome, str):
-            novo_nome = novo_nome.strip() 
-            espaco = "  " 
-            if not espaco in novo_nome and len(novo_nome) > 0:
+            novo_nome = novo_nome.strip()
+            espaco = "  "
+            if espaco not in novo_nome and len(novo_nome) > 0:
                 self._nome = novo_nome
             else:
                 raise ValueError("Erro! Há muitos espaços vazios entre seu nome")

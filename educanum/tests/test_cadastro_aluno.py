@@ -5,6 +5,7 @@ import pytest
 from educanum.application.services.cadastro_aluno import CadastroAlunoService
 from educanum.infrastructure.memory.memory_aluno_repository import MemoryAlunoRepository
 
+
 @pytest.fixture
 def dados_validos_aluno() -> dict:
     return {
@@ -71,7 +72,14 @@ def test_rejeita_nome_invalido(service, dados_validos_aluno, nome_invalido):
 
 @pytest.mark.parametrize(
     "email_invalido",
-    ["semarroba.com", "@gmail.com", "ana@", "ana@@gmail.com", "ana silva@gmail.com", ""],
+    [
+        "semarroba.com",
+        "@gmail.com",
+        "ana@",
+        "ana@@gmail.com",
+        "ana silva@gmail.com",
+        "",
+    ],
 )
 def test_rejeita_email_invalido(service, dados_validos_aluno, email_invalido):
     dados_validos_aluno["email"] = email_invalido
@@ -95,14 +103,21 @@ def test_rejeita_cpf_invalido(service, dados_validos_aluno, cpf_invalido):
 @pytest.mark.parametrize(
     "senha_invalida",
     [
-        "A1a#",        
-        "a123a#@asd",   
-        "A123A#@ASD",   
-        "Aaaaa#@asd",   
-        "A123aasdasd",  
+        "A1a#",
+        "a123a#@asd",
+        "A123A#@ASD",
+        "Aaaaa#@asd",
+        "A123aasdasd",
         "",
     ],
-    ids=["curta", "sem_maiuscula", "sem_minuscula", "sem_numero", "sem_especial", "vazia"],
+    ids=[
+        "curta",
+        "sem_maiuscula",
+        "sem_minuscula",
+        "sem_numero",
+        "sem_especial",
+        "vazia",
+    ],
 )
 def test_rejeita_senha_fraca(service, dados_validos_aluno, senha_invalida):
     dados_validos_aluno["senha"] = senha_invalida

@@ -5,7 +5,16 @@ from educanum.domain.entities.pessoa import Pessoa
 
 
 class Aluno(Pessoa):
-    def __init__(self, nome, email, cpf, data_nascimento, senha_hash, id, ra: str):
+    def __init__(
+        self,
+        nome,
+        email,
+        cpf,
+        data_nascimento,
+        senha_hash,
+        id: int | None = None,
+        ra: str | None = None,
+    ):
         super().__init__(
             id=id,
             nome=nome,
@@ -17,11 +26,11 @@ class Aluno(Pessoa):
         self.ra = ra or self._gerar_ra()
 
     def _gerar_ra(self) -> str:
-        ano = date.today().year()
-        semestre = 1 if date.today().month() <=6 else 2
-        sufixo = randint(9999, 0000)
+        ano = date.today()
+        semestre = 1 if date.today().month <= 6 else 2
+        sufixo = randint(0, 9999)
 
-        return str(ano) + str(semestre) + sufixo
+        return f"{ano}{semestre}{sufixo:04d}"
 
     def perfil(self) -> str:
         return {
