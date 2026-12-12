@@ -13,5 +13,13 @@ class AlunoRepository(ABC):
         pass
 
     @abstractmethod
+    def buscar_por_cpf(self, cpf: str) -> Aluno | None:
+        pass
+
+    @abstractmethod
+    def buscar_por_email(self, email: str) -> Aluno | None:
+        pass
+
+    @abstractmethod
     def listar(self) -> list[Aluno]:
         pass
