@@ -12,6 +12,7 @@ class Professor(Pessoa):
         titulacao: str,
         departamento: str,
         turmas: list,
+        id_docente: str,
         id: int | None = None,
         
     ):
@@ -26,6 +27,7 @@ class Professor(Pessoa):
         self.titulacao = titulacao
         self.departamento = departamento
         self.turmas = turmas
+        self.id_docente = id_docente
 
     def perfil(self) -> str:
         return {
