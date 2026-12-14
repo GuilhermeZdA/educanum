@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 
 from educanum.domain.entities.organizador import Organizador
 
+
 class OrganizadorRepository(ABC):
     @abstractmethod
     def salvar(self, organizador: Organizador) -> None:
