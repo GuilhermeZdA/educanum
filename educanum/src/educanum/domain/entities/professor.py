@@ -16,15 +16,14 @@ class Professor(Pessoa):
         turmas: list,
         id_docente: str,
         id: int | None = None,
-        
     ):
         super().__init__(
-            id = id,
-            nome = nome,
-            email = email,
-            cpf = cpf,
-            senha_hash = senha_hash,
-            data_nascimento = data_nascimento
+            id=id,
+            nome=nome,
+            email=email,
+            cpf=cpf,
+            senha_hash=senha_hash,
+            data_nascimento=data_nascimento,
         )
         self.titulacao = titulacao
         self.departamento = departamento
@@ -36,5 +35,5 @@ class Professor(Pessoa):
             "tipo": "Professor",
             "nome": self.nome,
             "titulação": self.titulacao,
-            "turmas": self.turmas # Pode mudar
+            "turmas": self.turmas,  # Pode mudar
         }

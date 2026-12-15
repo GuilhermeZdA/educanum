@@ -23,6 +23,6 @@ class MemoryProfessorRepositorie(ProfessorRepository):
             if professor.cpf == cpf:
                 return professor
         return None
-    
+
     def listar(self) -> list[Professor]:
         return list(self._professores.values())
