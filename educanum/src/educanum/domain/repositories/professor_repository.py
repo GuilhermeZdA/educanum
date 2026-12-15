@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 
 from src.educanum.domain.entities.professor import Professor
 
+
 class ProfessorRepository(ABC):
     @abstractmethod
     def salvar(self, professor: Professor) -> None:

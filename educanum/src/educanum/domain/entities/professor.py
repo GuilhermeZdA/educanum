@@ -1,5 +1,7 @@
-from .pessoa import Pessoa
 from datetime import date
+
+from .pessoa import Pessoa
+
 
 class Professor(Pessoa):
     def __init__(

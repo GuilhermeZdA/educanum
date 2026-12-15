@@ -1,6 +1,6 @@
+from src.educanum.domain.entities.professor import Professor
 from src.educanum.domain.repositories.professor_repository import ProfessorRepository
 
-from src.educanum.domain.entities.professor import Professor
 
 class MemoryProfessorRepositorie(ProfessorRepository):
     def __init__(self):
