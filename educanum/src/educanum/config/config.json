@@ -1,0 +1,7 @@
+{
+    "min_creditos_curso": 12,
+    "max_creditos_curso": 40,
+    "min_creditos_disciplina": 1,
+    "max_creditos_disciplina": 12,
+    "horas_por_credito": 15
+}
